@@ -2,11 +2,13 @@
 
 Pergunta: com o mesmo modelo e o mesmo pedido, o texto produzido ou revisado pela skill parece mais humano aos juízes, com fidelidade preservada? A humanização é o resultado principal. Tempo, tokens e custo são telemetria secundária.
 
+Distribuição atual: [0.8.2, revisão editorial](reviews/0.8.2/README.md), sem novo A/B.
+
 ## Última comparação: 0.9.1 versus 0.8.1, 25/10/2026
 
 As correções foram concluídas com Claude Code, Opus 5.5 e esforço máximo. Os três diagnósticos condicionais foram incorporados, preservando sentido e gênero. A candidata passou em 130 testes de software, sem alterar a suíte original.
 
-A comparação reutilizou os cinco pedidos sorteados, sem importar respostas antigas. **Cobertura parcial: 68 de 95 pares, com 204 de 285 julgamentos.** A rota Alibaba do Qwen3.8 Flash recusou uma chamada por limite de concorrência. Sete pares ficaram sem comparação completa por respostas inválidas e outros vinte após a interrupção. A versão distribuída continua 0.8.1.
+A comparação reutilizou os cinco pedidos sorteados, sem importar respostas antigas. **Cobertura parcial: 68 de 95 pares, com 204 de 285 julgamentos.** A rota Alibaba do Qwen3.8 Flash recusou uma chamada por limite de concorrência. Sete pares ficaram sem comparação completa por respostas inválidas e outros vinte após a interrupção. Ao fim dessa rodada, a versão distribuída continuou sendo a 0.8.1.
 
 Nos pares julgados, H passou de 53,25 para 58,57, diferença de **+5,32 pontos**. A correção/fidelidade passou de 84,43 para 87,66. A preferência global favoreceu a referência: 102 votos para 0.8.1, 86 para 0.9.1 e 16 empates. Cada um dos 68 pares recebeu três votos, totalizando 204. Essas notas não medem evolução em relação à rodada anterior, que teve outra cobertura e outro prompt de julgamento.
 
@@ -22,7 +24,7 @@ A amostra solicitada em 23/10/2026 sorteou 5 dos 24 pedidos de [PROMPTS.md](PROM
 
 **Cobertura parcial: 76 de 95 pares e 228 de 285 julgamentos.** O provedor do Qwen3.8 Flash limitou as requisições e interrompeu a execução. Sete pares ficaram sem julgamento por saídas inválidas e outros 12 não foram concluídos após a interrupção. Os dados recebidos foram preservados, sem repetir chamadas.
 
-A versão distribuída permanece 0.8.1. O estudo amostral de redação não é a avaliação integral de aceitação de uma nova versão. A avaliação de reescrita e a leitura humana dos exemplos continuam pendentes.
+Naquela rodada, a 0.8.1 permaneceu como versão distribuída. O estudo amostral de redação não é a avaliação integral de aceitação de uma nova versão. A avaliação de reescrita e a leitura humana dos exemplos continuam pendentes.
 
 ## Análise das justificativas e próximos testes
 

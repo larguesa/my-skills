@@ -23,7 +23,7 @@ Ask, for example: "Reescreva este texto gerado por IA para soar humano, sem muda
 
 The goal is to humanize text produced or revised by AI. Improvement in judged humanization is the success criterion; saving time or tokens is not a goal of this skill. The evaluation compares anonymized texts while keeping them faithful to the facts and the request. [Latest comparison, with coverage and full texts](skills/humanizador-pt-br/results/samples/2026-10-25/README.md).
 
-[Humanizador PT-BR 0.8.1: installation and examples](skills/humanizador-pt-br/README.md) · [evaluation](skills/humanizador-pt-br/results/README.md)
+[Humanizador PT-BR 0.8.2: installation and examples](skills/humanizador-pt-br/README.md) · [evaluation](skills/humanizador-pt-br/results/README.md)
 
 ## Animation Video Maker
 

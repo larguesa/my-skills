@@ -1048,7 +1048,7 @@ class Catalog070Tests(unittest.TestCase):
         import re
         h = module()
         rules = self.rules()
-        self.assertEqual(len(rules), 32)
+        self.assertEqual(len(rules), 34)
         described = {'PTBR-21', 'PTBR-26', 'PTBR-28'}  # o vício é descrito, sem o símbolo no texto
         for rule in rules:
             with self.subTest(rule=rule['id']):
@@ -1061,6 +1061,19 @@ class Catalog070Tests(unittest.TestCase):
                 if rule['id'] not in described:
                     self.assertGreaterEqual(h.audit(rule['positive_example'], [rule])['rule_counts'][rule['id']]['count'], 1,
                                             'O exemplo de vício precisa ser detectado pela própria regra')
+
+    def test_editorial_alerts_preserve_factual_and_technical_uses(self):
+        cases = {
+            'PTBR-05': ('Isso não é um orçamento. É uma declaração.', 'O valor não é mensal. É anual.'),
+            'PTBR-33': ('A maioria dos clientes prefere atendimento por telefone.', 'Na pesquisa, 18 dos 24 clientes preferiram telefone.'),
+            'PTBR-34': ('A ferramenta silenciosamente mudou a rotina.', 'A instalação roda silenciosamente, sem abrir janelas.'),
+        }
+        for rule_id, (flag, keep) in cases.items():
+            with self.subTest(rule=rule_id):
+                self.assertGreater(self.count(flag, rule_id), 0)
+                self.assertEqual(self.count(keep, rule_id), 0)
+                rule = next(r for r in self.rules() if r['id'] == rule_id)
+                self.assertEqual(set(rule['allowed_action']), {'audit', 'suggest'})
 
     def test_naturalness_gaps_are_detected_without_literal_false_positives(self):
         cases = {
@@ -1266,7 +1279,7 @@ class Skill070Tests(unittest.TestCase):
 
     def test_required_contract_survives_the_rewrite(self):
         skill = self.skill()
-        self.assertRegex(skill, r'(?m)^version: 0\.8\.1$')
+        self.assertRegex(skill, r'(?m)^version: 0\.8\.2$')
         self.assertIn('NÃO USE travessão U+2014 na prosa produzida', skill)
         self.assertIn('## Validação final\n\n' + self.FINAL_VALIDATION, skill)
         self.assertTrue(skill.rstrip().endswith(self.FINAL_VALIDATION))

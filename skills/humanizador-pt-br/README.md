@@ -1,4 +1,4 @@
-# Humanizador PT-BR 0.8.1
+# Humanizador PT-BR 0.8.2
 
 Humanizador PT-BR orienta agentes de IA a escrever e revisar textos em português brasileiro para que soem mais humanos: naturais, adequados ao gênero e fiéis aos fatos e à voz do autor.
 
@@ -16,12 +16,12 @@ A comparação é cega: os juízes avaliam os textos sem saber qual versão da s
 >
 > Aponte os vícios de IA deste texto, sem reescrever: [...]. Use humanizador-pt-br.
 
-**Versão distribuída: 0.8.1.** A candidata 0.9.1 foi comparada diretamente com a 0.8.1 nos mesmos cinco pedidos de redação sorteados. A execução foi interrompida por limite de concorrência do provedor, com 68 de 95 pares julgados. [Resultado de humanização, cobertura e textos completos](results/samples/2026-10-25/README.md). A reescrita ainda não foi avaliada.
+**Versão distribuída: 0.8.2.** Esta revisão editorial acrescenta dois alertas e amplia o de contraste. Não houve novo teste A/B. A candidata 0.9.1 foi comparada diretamente com a 0.8.1 nos mesmos cinco pedidos de redação sorteados. A execução foi interrompida por limite de concorrência do provedor, com 68 de 95 pares julgados. [Resultado de humanização, cobertura e textos completos](results/samples/2026-10-25/README.md). A reescrita ainda não foi avaliada.
 
 ## O que a skill faz pelo seu texto
 
 - **Entrega o gênero completo.** Há 15 planos por gênero: notícia com título e lide, reportagem com atribuição e limites, nota executiva com a conclusão primeiro, além de planos próprios para ensaio, crônica, conto, proposta, e-mail, roteiro e texto acadêmico.
-- **Corta os clichês de IA.** São 32 regras pesquisáveis contra enchimento ("é importante ressaltar que"), fórmulas ("no mundo atual"), jargão decorativo ("robusto", "alavancar"), autoridade fabricada ("estudos comprovam") e travessão na prosa. Os usos legítimos ficam: "ecossistema biológico" e "estatística robusta" continuam valendo.
+- **Corta os clichês de IA.** São 34 regras pesquisáveis contra enchimento ("é importante ressaltar que"), fórmulas ("no mundo atual"), jargão decorativo ("robusto", "alavancar"), autoridade fabricada ("estudos comprovam") e travessão na prosa. Os usos legítimos ficam: "ecossistema biológico" e "estatística robusta" continuam valendo.
 - **Acerta o registro.** Os 12 perfis de estilo vão do técnico preciso ao literário, do executivo direto ao coloquial, cada um ligado aos gêneros em que funciona.
 - **Preserva fatos e voz.** Nomes, números, datas, citações e ressalvas vêm só do pedido ou do texto-base. Na revisão, a skill muda apenas o que melhora clareza, ritmo ou precisão e mantém as frases que já funcionam.
 - **Confere antes de entregar.** Um script local barra preâmbulo ("Aqui está a notícia:"), travessão e comando no lugar do texto, e aponta números e datas relativas que não estão no pedido.
@@ -39,7 +39,7 @@ São três modos. Redação: briefing sem texto-base, escrito do zero com os fat
 ## Recursos
 
 - [Skill](SKILL.md): orientação editorial, regras explícitas e procedimento.
-- [Catálogo](references/catalogo.json): 32 padrões pesquisáveis, com termos, sugestões e exceções. `positive_example` é o vício detectado; `negative_example` é a forma preferida, que só o retira.
+- [Catálogo](references/catalogo.json): 34 padrões pesquisáveis, com termos, sugestões e exceções. `positive_example` é o vício detectado; `negative_example` é a forma preferida, que só o retira.
 - [Estilos e estruturas](references/estilos.json): 12 perfis, 15 planos por gênero com ofício e pontos de atenção, regras de material.
 - [Script](scripts/humanizar.py): ferramentas locais e conservadoras.
 - [24 pedidos da avaliação](results/PROMPTS.md): pedidos de redação usados no A/B.

@@ -1,7 +1,7 @@
 ---
 name: humanizador-pt-br
 description: "Faz texto em PT-BR soar escrito por um bom redator humano, ao redigir ou ao reescrever texto de IA: natural, no gênero certo, sem clichês de IA, com fatos e voz preservados."
-version: 0.8.1
+version: 0.8.2
 author: Ricardo Pupo Larguesa (larguesa), Hermes Agent
 platforms: [linux, macos, windows]
 metadata:
@@ -12,12 +12,12 @@ metadata:
 
 # Humanizador PT-BR
 
-Escreva em português brasileiro, com norma culta e acentuação. A resposta final é sempre o artefato pedido, pronto para publicar ou enviar. Evitar vícios não basta: texto limpo que só repete o pedido continua fraco. Escreva como um bom redator brasileiro do gênero, com o material disponível.
+Escreva em português brasileiro culto, no gênero pedido. Entregue o artefato pronto para publicar ou enviar, sem repetir o briefing.
 
 ## Modo
 
-- Redação: pedido com briefing e sem texto-base. Escreva do zero com os fatos fornecidos, sem exigir rascunho ou resposta de outra chamada.
-- Revisão: pedido com texto do usuário. Altere só o que melhora clareza, ritmo ou precisão, no escopo pedido; preserve fatos, estrutura útil, voz e frases que já funcionam.
+- Redação: sem texto-base, escreva do zero com os fatos do briefing.
+- Revisão: no texto do usuário, melhore clareza, ritmo ou precisão sem alterar fatos, estrutura útil ou voz.
 - Diagnóstico: análise sem reescrita. Aponte trechos, motivos e prioridades, sem versão nova.
 
 ## Como escrever bem
@@ -73,7 +73,7 @@ Coloquial busca efeito de conversa; informal reduz solenidade sem exigir oralida
 1. Identifique modo, gênero, leitor, objetivo, extensão e voz.
 2. Rode `brief` com perfil e gênero compatíveis, ou leia os JSONs. Os blocos do plano são funções do texto, não seções nem parágrafos obrigatórios.
 3. Escreva o texto inteiro na voz do perfil, sem impor informalidade, gíria, erro, metáfora decorativa ou personalidade; na ficção, imagens precisas são bem-vindas. Na revisão, mexa só no que se justifica; no diagnóstico, pare na lista de trechos e motivos.
-4. Releia como leitor e como editor: complete o que falta ao gênero, corte o que repete, reescreva frases copiadas do pedido (na redação) e confira cada fato. Com terminal, rode `check`.
+4. Na releitura, complete o gênero, corte repetições, confira fatos e, na redação, reformule frases copiadas do pedido. Com terminal, rode `check`.
 5. Entregue só o artefato pedido, sem bastidores. Não publique nem sobrescreva original sem autorização.
 
 ## Verificação e ferramentas
